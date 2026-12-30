@@ -3,7 +3,6 @@ const path = require('path');
 const pfile = path.join(__dirname, 'public', 'problems.json');
 const data = JSON.parse(fs.readFileSync(pfile, 'utf8'));
 
-// Map each pattern to a clean word-first explanation + Python code lines
 const CODE_LIB = {
   "Arrays & Hashing": {
     words: "Use a hash map to remember numbers you've seen so far. For each number, check if target - number is already in the map.",
@@ -44,7 +43,7 @@ const CODE_LIB = {
     ]
   },
   "Stack": {
-    words: "Push opening tokens onto the stack. When you see a closing token, check the top of the stack — if it matches, pop it; otherwise the string is invalid.",
+    words: "Push opening tokens onto the stack. When you see a closing token, check the top of the stack — if it matches, pop it; otherwise invalid.",
     code: [
       "def isValid(s):",
       "    stack = []",
@@ -59,7 +58,7 @@ const CODE_LIB = {
     ]
   },
   "Binary Search": {
-    words: "Check the middle element. If it equals the target, you're done. If it's smaller, discard the left half. If it's larger, discard the right half.",
+    words: "Check the middle element. If it equals the target, you're done. If smaller, discard left half. If larger, discard right half.",
     code: [
       "def search(nums, target):",
       "    lo, hi = 0, len(nums) - 1",
@@ -86,7 +85,7 @@ const CODE_LIB = {
     ]
   },
   "Trees": {
-    words: "Use recursion (or a stack) to visit the left subtree, then the current node, then the right subtree — that gives inorder traversal.",
+    words: "Use recursion to visit left subtree, current node, right subtree — that gives inorder traversal.",
     code: [
       "def inorder(root):",
       "    res = []",
@@ -100,7 +99,7 @@ const CODE_LIB = {
     ]
   },
   "Tries": {
-    words: "Each node stores a dictionary of child characters and an is_end flag. Insert by walking character-by-character; search does the same.",
+    words: "Each node stores child characters and an is_end flag. Insert and search walk character by character.",
     code: [
       "class TrieNode:",
       "    def __init__(self):",
@@ -109,7 +108,7 @@ const CODE_LIB = {
     ]
   },
   "Heap": {
-    words: "Maintain a min-heap or max-heap of size k so the kth element stays at the top. Push new items, pop the smallest/largest when the heap is too big.",
+    words: "Maintain a heap of size k so the kth element stays at the top. Push new items, pop when too big.",
     code: [
       "import heapq",
       "def findKthLargest(nums, k):",
@@ -122,7 +121,7 @@ const CODE_LIB = {
     ]
   },
   "Backtracking": {
-    words: "Make a choice, recurse, then undo the choice. Prune branches that can no longer lead to a valid answer.",
+    words: "Make a choice, recurse, then undo the choice. Prune branches that cannot lead to a valid answer.",
     code: [
       "def subsets(nums):",
       "    res = []",
@@ -138,7 +137,7 @@ const CODE_LIB = {
     ]
   },
   "Graphs": {
-    words: "Keep a visited set. Start BFS/DFS from each unvisited node, marking neighbors as visited to avoid loops.",
+    words: "Keep a visited set. Start BFS/DFS from each unvisited node, marking neighbors visited to avoid loops.",
     code: [
       "def numIslands(grid):",
       "    count = 0",
@@ -151,7 +150,7 @@ const CODE_LIB = {
     ]
   },
   "Advanced Graphs": {
-    words: "Use a priority queue to always expand the cheapest / shortest edge next (Dijkstra or Prim's). Track visited nodes.",
+    words: "Use a min-heap to always expand the cheapest/shortest edge next (Dijkstra or Prim's).",
     code: [
       "import heapq",
       "def networkDelay(times, n, k):",
@@ -167,7 +166,7 @@ const CODE_LIB = {
     ]
   },
   "1D Dynamic Programming": {
-    words: "Build a dp array. Each state depends on earlier states. Store the answer for each subproblem so you don't recompute it.",
+    words: "Build a dp array. Each state depends on earlier states. Store answers for subproblems so you don't recompute.",
     code: [
       "def climbStairs(n):",
       "    if n <= 2: return n",
@@ -178,7 +177,7 @@ const CODE_LIB = {
     ]
   },
   "2D Dynamic Programming": {
-    words: "Build a 2D dp table. Each cell depends on its top and left neighbors. Fill row by row, column by column.",
+    words: "Build a 2D dp table. Each cell depends on its top and left neighbors. Fill row by row.",
     code: [
       "def uniquePaths(m, n):",
       "    dp = [[1] * n for _ in range(m)]",
@@ -189,7 +188,7 @@ const CODE_LIB = {
     ]
   },
   "Greedy": {
-    words: "At each step, make the locally best choice (take the biggest, jump the farthest, etc.). It works when the problem has the greedy-choice property.",
+    words: "At each step, make the locally best choice (biggest, farthest, etc.). Works when greedy-choice property holds.",
     code: [
       "def maxSubArray(nums):",
       "    best = cur = nums[0]",
@@ -200,7 +199,7 @@ const CODE_LIB = {
     ]
   },
   "Intervals": {
-    words: "Sort intervals by start time. Walk through them: if the next interval starts before the current ends, merge them; otherwise start a new group.",
+    words: "Sort intervals by start time. Merge when the next starts before the current ends; otherwise start a new group.",
     code: [
       "def merge(intervals):",
       "    intervals.sort()",
@@ -214,7 +213,7 @@ const CODE_LIB = {
     ]
   },
   "Math & Matrix": {
-    words: "Move inward from all four borders: top row left→right, right col top→bottom, bottom row right→left, left col bottom→top. Repeat for the inner layer.",
+    words: "Move inward from all four borders: top row left→right, right col top→bottom, bottom row right→left, left col bottom→top.",
     code: [
       "def spiralOrder(matrix):",
       "    res = []",
@@ -229,7 +228,7 @@ const CODE_LIB = {
     ]
   },
   "Bit Tricks": {
-    words: "XOR is your friend: x ^ x = 0 and x ^ 0 = x. XOR all numbers — the one that doesn't cancel out is the answer. For counting bits, use n & (n - 1).",
+    words: "XOR cancels equal numbers: x ^ x = 0 and x ^ 0 = x. XOR all numbers — the survivor is the answer.",
     code: [
       "def singleNumber(nums):",
       "    res = 0",
@@ -240,14 +239,14 @@ const CODE_LIB = {
   }
 };
 
-// Attach round 2 words + code to every problem
+let fixed = 0;
 for (const [pat, info] of Object.entries(data.patterns)) {
-  const lib = CODE_LIB[pat] || { words: "Break the problem into a small state and update it step by step.", code: ["def solve(nums):", "    return nums"] };
+  const lib = CODE_LIB[pat] || { words: "Step through the data structure and update the state.", code: ["def solve(nums):", "    return nums"] };
   info.problems.forEach(prob => {
     if (!prob.words) prob.words = lib.words;
-    if (!prob.codeLines) prob.codeLines = lib.code;
+    if (!prob.codeLines || !prob.codeLines.length) prob.codeLines = lib.code;
+    fixed++;
   });
 }
-
 fs.writeFileSync(pfile, JSON.stringify(data, null, 2));
-console.log('Added Round 2 words + code lines to all 134 problems!');
+console.log('Enriched', fixed, 'problems with words + codeLines!');

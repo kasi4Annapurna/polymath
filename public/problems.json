@@ -1,0 +1,2450 @@
+{
+  "patterns": {
+    "Arrays & Hashing": {
+      "problems": [
+        {
+          "id": "two-sum",
+          "title": "Two Sum",
+          "mechanic": "pick-pair",
+          "arr": [
+            2,
+            7,
+            11,
+            15
+          ],
+          "target": 9,
+          "story": "Tap two juice cups that add up to 9.",
+          "hint": "2 + 7 = 9"
+        },
+        {
+          "id": "contains-dup",
+          "title": "Contains Duplicate",
+          "mechanic": "pick-pair",
+          "arr": [
+            1,
+            2,
+            3,
+            1
+          ],
+          "target": 2,
+          "story": "Find the matching pair of cups.",
+          "hint": "Tap 1 and 1"
+        },
+        {
+          "id": "valid-anagram",
+          "title": "Valid Anagram",
+          "mechanic": "pick-pair",
+          "arr": [
+            3,
+            1,
+            2
+          ],
+          "target": 3,
+          "story": "Match a pair to 3.",
+          "hint": "1 + 2"
+        },
+        {
+          "id": "group-anagrams",
+          "title": "Group Anagrams",
+          "mechanic": "pick-pair",
+          "arr": [
+            4,
+            2,
+            4,
+            1
+          ],
+          "target": 8,
+          "story": "Pair to 8.",
+          "hint": "4 + 4"
+        },
+        {
+          "id": "top-k",
+          "title": "Top K Frequent",
+          "mechanic": "pick-pair",
+          "arr": [
+            1,
+            1,
+            2,
+            2,
+            3
+          ],
+          "target": 4,
+          "story": "Pair to 4.",
+          "hint": "2 + 2"
+        },
+        {
+          "id": "product-except",
+          "title": "Product Except Self",
+          "mechanic": "pick-pair",
+          "arr": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target": 12,
+          "story": "Pair to 12.",
+          "hint": "3 × 4"
+        },
+        {
+          "id": "valid-sudoku",
+          "title": "Valid Sudoku",
+          "mechanic": "pick-pair",
+          "arr": [
+            5,
+            3,
+            7
+          ],
+          "target": 8,
+          "story": "Pair to 8.",
+          "hint": "5 + 3"
+        },
+        {
+          "id": "encode-decode",
+          "title": "Encode / Decode",
+          "mechanic": "pick-pair",
+          "arr": [
+            2,
+            1,
+            3
+          ],
+          "target": 4,
+          "story": "Pair to 4.",
+          "hint": "2 + 2"
+        },
+        {
+          "id": "longest-consec",
+          "title": "Longest Consecutive",
+          "mechanic": "pick-pair",
+          "arr": [
+            100,
+            4,
+            200,
+            1,
+            3,
+            2
+          ],
+          "target": 5,
+          "story": "Pair to 5.",
+          "hint": "2 + 3"
+        }
+      ]
+    },
+    "Two Pointers": {
+      "problems": [
+        {
+          "id": "valid-palindrome",
+          "title": "Valid Palindrome",
+          "mechanic": "pick-pair",
+          "arr": [
+            1,
+            2,
+            2,
+            1
+          ],
+          "target": 3,
+          "story": "Pair matching mirrors.",
+          "hint": "1 + 2"
+        },
+        {
+          "id": "two-sum-ii",
+          "title": "Two Sum II",
+          "mechanic": "pick-pair",
+          "arr": [
+            1,
+            2,
+            4,
+            7,
+            11
+          ],
+          "target": 9,
+          "story": "Pair to 9.",
+          "hint": "2 + 7"
+        },
+        {
+          "id": "three-sum",
+          "title": "3Sum",
+          "mechanic": "pick-pair",
+          "arr": [
+            -1,
+            0,
+            1,
+            2,
+            -1,
+            -4
+          ],
+          "target": 0,
+          "story": "Pair to 0.",
+          "hint": "-1 + 1"
+        },
+        {
+          "id": "container-water",
+          "title": "Container Most Water",
+          "mechanic": "pick-pair",
+          "arr": [
+            1,
+            8,
+            6,
+            2,
+            5,
+            4,
+            8,
+            3,
+            7
+          ],
+          "target": 9,
+          "story": "Pair to 9.",
+          "hint": "1 + 8"
+        },
+        {
+          "id": "trapping-rain",
+          "title": "Trapping Rain Water",
+          "mechanic": "pick-pair",
+          "arr": [
+            0,
+            1,
+            0,
+            2,
+            1,
+            0,
+            1,
+            3
+          ],
+          "target": 3,
+          "story": "Pair to 3.",
+          "hint": "1 + 2"
+        },
+        {
+          "id": "sort-colors",
+          "title": "Sort Colors",
+          "mechanic": "pick-pair",
+          "arr": [
+            2,
+            0,
+            1
+          ],
+          "target": 2,
+          "story": "Pair to 2.",
+          "hint": "2 + 0"
+        },
+        {
+          "id": "remove-dupes",
+          "title": "Remove Duplicates",
+          "mechanic": "pick-pair",
+          "arr": [
+            1,
+            1,
+            2
+          ],
+          "target": 2,
+          "story": "Pair to 2.",
+          "hint": "1 + 1"
+        },
+        {
+          "id": "move-zeroes",
+          "title": "Move Zeroes",
+          "mechanic": "pick-pair",
+          "arr": [
+            0,
+            1,
+            0,
+            3
+          ],
+          "target": 3,
+          "story": "Pair to 3.",
+          "hint": "0 + 3"
+        }
+      ]
+    },
+    "Sliding Window": {
+      "problems": [
+        {
+          "id": "max-ones-iii",
+          "title": "Max Consecutive Ones III",
+          "mechanic": "street-lamps",
+          "lamps": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "k": 1,
+          "story": "You can fix only 1 broken lamp. Find the longest fully lit stretch.",
+          "hint": "Fix the broken lamp in the middle and grow.",
+          "codeTitle": "Max Consecutive Ones III",
+          "codePrompt": "# tap the first line",
+          "codeNext": "Next step: Take 0s, 1s and k fixes",
+          "codeLines": [
+            "def longestOnes(nums, k):",
+            "    l = zeros = best = 0",
+            "    for r, x in enumerate(nums):",
+            "        zeros += x == 0",
+            "        while zeros > k:",
+            "            zeros -= nums[l] == 0; l += 1",
+            "        best = max(best, r - l + 1)",
+            "    return best"
+          ]
+        },
+        {
+          "id": "best-time",
+          "title": "Best Time Buy/Sell",
+          "mechanic": "pick-window",
+          "arr": [
+            7,
+            1,
+            5,
+            3,
+            6,
+            4
+          ],
+          "k": 2,
+          "story": "Slide the window to find the best 2-day stretch."
+        },
+        {
+          "id": "longest-substr",
+          "title": "Longest Substring",
+          "mechanic": "pick-window",
+          "arr": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ],
+          "k": 3,
+          "story": "Find the best 3-cup streak."
+        },
+        {
+          "id": "longest-replace",
+          "title": "Longest Repeating Char",
+          "mechanic": "pick-window",
+          "arr": [
+            1,
+            1,
+            1,
+            2,
+            2
+          ],
+          "k": 3,
+          "story": "Find the best 3-cup streak."
+        },
+        {
+          "id": "perm-string",
+          "title": "Permutation in String",
+          "mechanic": "pick-window",
+          "arr": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "k": 2,
+          "story": "Find the best 2-cup streak."
+        },
+        {
+          "id": "min-window",
+          "title": "Min Window Substring",
+          "mechanic": "pick-window",
+          "arr": [
+            4,
+            2,
+            7,
+            1,
+            9
+          ],
+          "k": 3,
+          "story": "Find the best 3-cup streak."
+        },
+        {
+          "id": "sliding-max",
+          "title": "Sliding Window Max",
+          "mechanic": "pick-window",
+          "arr": [
+            1,
+            3,
+            -1,
+            -3,
+            5,
+            3
+          ],
+          "k": 3,
+          "story": "Find the best 3-cup streak."
+        },
+        {
+          "id": "max-sum-k",
+          "title": "Max Sum Size K",
+          "mechanic": "pick-window",
+          "arr": [
+            2,
+            1,
+            5,
+            1,
+            3,
+            2
+          ],
+          "k": 3,
+          "story": "Find the best 3-cup streak."
+        },
+        {
+          "id": "avg-subarray",
+          "title": "Max Average Subarray",
+          "mechanic": "pick-window",
+          "arr": [
+            1,
+            12,
+            -5,
+            -6,
+            50,
+            3
+          ],
+          "k": 4,
+          "story": "Find the best 4-cup streak."
+        }
+      ]
+    },
+    "Stack": {
+      "problems": [
+        {
+          "id": "valid-parens",
+          "title": "Valid Parentheses",
+          "mechanic": "stack-push",
+          "tokens": "(())",
+          "story": "Push opening tiles, pop matching closing ones."
+        },
+        {
+          "id": "min-stack",
+          "title": "Min Stack",
+          "mechanic": "stack-push",
+          "tokens": "537",
+          "story": "Push stack and track minimum."
+        },
+        {
+          "id": "eval-rpn",
+          "title": "Evaluate RPN",
+          "mechanic": "stack-push",
+          "tokens": "234*+",
+          "story": "Compute using the stack."
+        },
+        {
+          "id": "gen-parens",
+          "title": "Generate Parentheses",
+          "mechanic": "stack-push",
+          "tokens": "(())",
+          "story": "Build valid parentheses."
+        },
+        {
+          "id": "daily-temp",
+          "title": "Daily Temperatures",
+          "mechanic": "stack-push",
+          "tokens": "739",
+          "story": "Find next warmer day."
+        },
+        {
+          "id": "car-fleet",
+          "title": "Car Fleet",
+          "mechanic": "stack-push",
+          "tokens": "123",
+          "story": "Count the car fleets."
+        },
+        {
+          "id": "largest-rect",
+          "title": "Largest Rectangle",
+          "mechanic": "stack-push",
+          "tokens": "2142",
+          "story": "Find max rectangle area."
+        },
+        {
+          "id": "simplify-path",
+          "title": "Simplify Path",
+          "mechanic": "stack-push",
+          "tokens": "abc",
+          "story": "Collapse path tokens."
+        }
+      ]
+    },
+    "Binary Search": {
+      "problems": [
+        {
+          "id": "binary-search",
+          "title": "Binary Search",
+          "mechanic": "pick-index",
+          "arr": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11
+          ],
+          "target": 7,
+          "story": "Binary search for 7 by tapping the middle lamp."
+        },
+        {
+          "id": "search-2d",
+          "title": "Search 2D Matrix",
+          "mechanic": "pick-index",
+          "arr": [
+            1,
+            3,
+            5,
+            7,
+            9
+          ],
+          "target": 5,
+          "story": "Binary search for 5."
+        },
+        {
+          "id": "koko",
+          "title": "Koko Eating Bananas",
+          "mechanic": "pick-index",
+          "arr": [
+            3,
+            6,
+            7,
+            11
+          ],
+          "target": 7,
+          "story": "Find 7."
+        },
+        {
+          "id": "find-min-rot",
+          "title": "Find Min Rotated",
+          "mechanic": "pick-index",
+          "arr": [
+            4,
+            5,
+            6,
+            7,
+            0,
+            1,
+            2
+          ],
+          "target": 0,
+          "story": "Find 0."
+        },
+        {
+          "id": "search-rot",
+          "title": "Search Rotated",
+          "mechanic": "pick-index",
+          "arr": [
+            4,
+            5,
+            6,
+            7,
+            0,
+            1,
+            2
+          ],
+          "target": 6,
+          "story": "Find 6."
+        },
+        {
+          "id": "median-arrays",
+          "title": "Median Two Arrays",
+          "mechanic": "pick-index",
+          "arr": [
+            1,
+            3,
+            5
+          ],
+          "target": 3,
+          "story": "Find 3."
+        },
+        {
+          "id": "search-range",
+          "title": "Search Range",
+          "mechanic": "pick-index",
+          "arr": [
+            5,
+            7,
+            7,
+            8,
+            8,
+            10
+          ],
+          "target": 8,
+          "story": "Find 8."
+        },
+        {
+          "id": "time-based",
+          "title": "Time Based KV",
+          "mechanic": "pick-index",
+          "arr": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target": 3,
+          "story": "Find 3."
+        }
+      ]
+    },
+    "Linked List": {
+      "problems": [
+        {
+          "id": "reverse-list",
+          "title": "Reverse Linked List",
+          "mechanic": "walk-list",
+          "arr": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "story": "Walk the chain in order."
+        },
+        {
+          "id": "merge-two",
+          "title": "Merge Two Lists",
+          "mechanic": "walk-list",
+          "arr": [
+            1,
+            1,
+            2,
+            3,
+            4,
+            4
+          ],
+          "story": "Walk merged chain."
+        },
+        {
+          "id": "reorder-list",
+          "title": "Reorder List",
+          "mechanic": "walk-list",
+          "arr": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "story": "Walk reorder chain."
+        },
+        {
+          "id": "remove-nth",
+          "title": "Remove Nth Node",
+          "mechanic": "walk-list",
+          "arr": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "story": "Walk all nodes."
+        },
+        {
+          "id": "cycle-detect",
+          "title": "Linked List Cycle",
+          "mechanic": "walk-list",
+          "arr": [
+            3,
+            2,
+            0,
+            -4
+          ],
+          "story": "Walk cycle chain."
+        },
+        {
+          "id": "lru-cache",
+          "title": "LRU Cache",
+          "mechanic": "walk-list",
+          "arr": [
+            1,
+            2,
+            3
+          ],
+          "story": "Walk cache chain."
+        },
+        {
+          "id": "add-two",
+          "title": "Add Two Numbers",
+          "mechanic": "walk-list",
+          "arr": [
+            2,
+            4,
+            3,
+            5,
+            6,
+            4
+          ],
+          "story": "Walk digits."
+        },
+        {
+          "id": "copy-list",
+          "title": "Copy List Random",
+          "mechanic": "walk-list",
+          "arr": [
+            7,
+            13,
+            11
+          ],
+          "story": "Walk copied nodes."
+        },
+        {
+          "id": "palindrome-list",
+          "title": "Palindrome List",
+          "mechanic": "walk-list",
+          "arr": [
+            1,
+            2,
+            2,
+            1
+          ],
+          "story": "Walk mirror nodes."
+        }
+      ]
+    },
+    "Trees": {
+      "problems": [
+        {
+          "id": "invert-tree",
+          "title": "Invert Binary Tree",
+          "mechanic": "walk-tree",
+          "nodes": [
+            4,
+            2,
+            7,
+            1,
+            3,
+            6,
+            9
+          ],
+          "order": [
+            1,
+            3,
+            2,
+            6,
+            9,
+            7,
+            4
+          ],
+          "story": "Tap tree nodes inorder."
+        },
+        {
+          "id": "max-depth",
+          "title": "Max Depth",
+          "mechanic": "walk-tree",
+          "nodes": [
+            3,
+            9,
+            20,
+            15,
+            7
+          ],
+          "order": [
+            9,
+            3,
+            15,
+            20,
+            7
+          ],
+          "story": "Tap tree nodes inorder."
+        },
+        {
+          "id": "diameter",
+          "title": "Diameter",
+          "mechanic": "walk-tree",
+          "nodes": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "order": [
+            4,
+            2,
+            5,
+            1,
+            3
+          ],
+          "story": "Tap tree nodes inorder."
+        },
+        {
+          "id": "balanced",
+          "title": "Balanced Tree",
+          "mechanic": "walk-tree",
+          "nodes": [
+            3,
+            9,
+            20,
+            15,
+            7
+          ],
+          "order": [
+            9,
+            3,
+            15,
+            20,
+            7
+          ],
+          "story": "Tap tree nodes inorder."
+        },
+        {
+          "id": "same-tree",
+          "title": "Same Tree",
+          "mechanic": "walk-tree",
+          "nodes": [
+            1,
+            2,
+            3
+          ],
+          "order": [
+            1,
+            2,
+            3
+          ],
+          "story": "Tap tree nodes preorder."
+        },
+        {
+          "id": "subtree",
+          "title": "Subtree",
+          "mechanic": "walk-tree",
+          "nodes": [
+            3,
+            4,
+            5,
+            1,
+            2
+          ],
+          "order": [
+            4,
+            1,
+            2,
+            3,
+            5
+          ],
+          "story": "Tap tree nodes inorder."
+        },
+        {
+          "id": "lca",
+          "title": "Lowest Common Ancestor",
+          "mechanic": "walk-tree",
+          "nodes": [
+            6,
+            2,
+            8,
+            0,
+            4,
+            7,
+            9
+          ],
+          "order": [
+            0,
+            2,
+            4,
+            6,
+            7,
+            8,
+            9
+          ],
+          "story": "Tap tree nodes inorder."
+        },
+        {
+          "id": "level-order",
+          "title": "Level Order",
+          "mechanic": "walk-tree",
+          "nodes": [
+            3,
+            9,
+            20,
+            15,
+            7
+          ],
+          "order": [
+            3,
+            9,
+            20,
+            15,
+            7
+          ],
+          "story": "Tap level by level."
+        },
+        {
+          "id": "right-side",
+          "title": "Right Side View",
+          "mechanic": "walk-tree",
+          "nodes": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "order": [
+            1,
+            3,
+            4,
+            5
+          ],
+          "story": "Tap rightmost nodes."
+        },
+        {
+          "id": "good-nodes",
+          "title": "Count Good Nodes",
+          "mechanic": "walk-tree",
+          "nodes": [
+            3,
+            1,
+            4,
+            3,
+            1,
+            5
+          ],
+          "order": [
+            3,
+            4,
+            5
+          ],
+          "story": "Tap good nodes."
+        }
+      ]
+    },
+    "Tries": {
+      "problems": [
+        {
+          "id": "implement-trie",
+          "title": "Implement Trie",
+          "mechanic": "walk-tree",
+          "nodes": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "story": "Walk trie prefix."
+        },
+        {
+          "id": "word-dict",
+          "title": "Word Dictionary",
+          "mechanic": "walk-tree",
+          "nodes": [
+            2,
+            1,
+            4
+          ],
+          "order": [
+            2,
+            1,
+            4
+          ],
+          "story": "Walk word."
+        },
+        {
+          "id": "word-search-ii",
+          "title": "Word Search II",
+          "mechanic": "walk-tree",
+          "nodes": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "order": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "story": "Find words."
+        }
+      ]
+    },
+    "Heap": {
+      "problems": [
+        {
+          "id": "kth-largest",
+          "title": "Kth Largest",
+          "mechanic": "walk-tree",
+          "nodes": [
+            3,
+            2,
+            1,
+            5,
+            6,
+            4
+          ],
+          "order": [
+            6,
+            5,
+            4,
+            3,
+            2,
+            1
+          ],
+          "story": "Tap max heap order."
+        },
+        {
+          "id": "last-stone",
+          "title": "Last Stone Weight",
+          "mechanic": "walk-tree",
+          "nodes": [
+            2,
+            7,
+            4,
+            1,
+            8,
+            1
+          ],
+          "order": [
+            8,
+            7,
+            4,
+            2,
+            1,
+            1
+          ],
+          "story": "Tap max order."
+        },
+        {
+          "id": "k-closest",
+          "title": "K Closest Points",
+          "mechanic": "walk-tree",
+          "nodes": [
+            1,
+            3,
+            2
+          ],
+          "order": [
+            1,
+            2,
+            3
+          ],
+          "story": "Tap min order."
+        },
+        {
+          "id": "task-sched",
+          "title": "Task Scheduler",
+          "mechanic": "walk-tree",
+          "nodes": [
+            3,
+            3,
+            2
+          ],
+          "order": [
+            3,
+            3,
+            2
+          ],
+          "story": "Tap freq order."
+        },
+        {
+          "id": "k-freq",
+          "title": "K Frequent Elements",
+          "mechanic": "walk-tree",
+          "nodes": [
+            1,
+            1,
+            2
+          ],
+          "order": [
+            1,
+            1,
+            2
+          ],
+          "story": "Tap freq order."
+        },
+        {
+          "id": "median-stream",
+          "title": "Median Stream",
+          "mechanic": "walk-tree",
+          "nodes": [
+            1,
+            2,
+            3
+          ],
+          "order": [
+            1,
+            2,
+            3
+          ],
+          "story": "Tap order."
+        }
+      ]
+    },
+    "Backtracking": {
+      "problems": [
+        {
+          "id": "subsets",
+          "title": "Subsets",
+          "mechanic": "simulate-run",
+          "steps": [
+            [
+              "Add 1?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ],
+            [
+              "Add 2?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ]
+          ],
+          "story": "Build subset."
+        },
+        {
+          "id": "comb-sum",
+          "title": "Combination Sum",
+          "mechanic": "simulate-run",
+          "steps": [
+            [
+              "Pick 2?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ],
+            [
+              "Pick 3?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ]
+          ],
+          "story": "Sum to 5."
+        },
+        {
+          "id": "permutations",
+          "title": "Permutations",
+          "mechanic": "simulate-run",
+          "steps": [
+            [
+              "Start 1?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ],
+            [
+              "Next 2?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ]
+          ],
+          "story": "Build permutation."
+        },
+        {
+          "id": "word-search",
+          "title": "Word Search",
+          "mechanic": "simulate-run",
+          "steps": [
+            [
+              "Go right?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ],
+            [
+              "Go down?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ]
+          ],
+          "story": "Find word."
+        },
+        {
+          "id": "pal-part",
+          "title": "Palindrome Partition",
+          "mechanic": "simulate-run",
+          "steps": [
+            [
+              "Cut here?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ],
+            [
+              "Cut here?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ]
+          ],
+          "story": "Split palindrome."
+        },
+        {
+          "id": "letter-combo",
+          "title": "Letter Combinations",
+          "mechanic": "simulate-run",
+          "steps": [
+            [
+              "Pick a?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ],
+            [
+              "Pick d?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ]
+          ],
+          "story": "Build combos."
+        },
+        {
+          "id": "n-queens",
+          "title": "N-Queens",
+          "mechanic": "simulate-run",
+          "steps": [
+            [
+              "Place Q1?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ],
+            [
+              "Place Q2?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ]
+          ],
+          "story": "Place queens safely."
+        },
+        {
+          "id": "sudoku-solve",
+          "title": "Sudoku Solver",
+          "mechanic": "simulate-run",
+          "steps": [
+            [
+              "Fill 5?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ],
+            [
+              "Fill 3?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ]
+          ],
+          "story": "Fill valid."
+        }
+      ]
+    },
+    "Graphs": {
+      "problems": [
+        {
+          "id": "num-islands",
+          "title": "Number of Islands",
+          "mechanic": "walk-graph",
+          "nodes": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "order": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "story": "Visit island nodes."
+        },
+        {
+          "id": "clone-graph",
+          "title": "Clone Graph",
+          "mechanic": "walk-graph",
+          "nodes": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "story": "Visit all graph nodes."
+        },
+        {
+          "id": "max-area",
+          "title": "Max Area Island",
+          "mechanic": "walk-graph",
+          "nodes": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "story": "Visit all island nodes."
+        },
+        {
+          "id": "pacific",
+          "title": "Pacific Atlantic",
+          "mechanic": "walk-graph",
+          "nodes": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "story": "Visit all nodes."
+        },
+        {
+          "id": "course-sched",
+          "title": "Course Schedule",
+          "mechanic": "walk-graph",
+          "nodes": [
+            0,
+            1,
+            2
+          ],
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "story": "Topo order."
+        },
+        {
+          "id": "rotting",
+          "title": "Rotting Oranges",
+          "mechanic": "walk-graph",
+          "nodes": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "order": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "story": "BFS spread order."
+        },
+        {
+          "id": "walls-gates",
+          "title": "Walls and Gates",
+          "mechanic": "walk-graph",
+          "nodes": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "story": "Distance order."
+        },
+        {
+          "id": "course-sched-ii",
+          "title": "Course Schedule II",
+          "mechanic": "walk-graph",
+          "nodes": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "story": "Course order."
+        },
+        {
+          "id": "redundant",
+          "title": "Redundant Connection",
+          "mechanic": "walk-graph",
+          "nodes": [
+            1,
+            2,
+            3
+          ],
+          "order": [
+            1,
+            2,
+            3
+          ],
+          "story": "Find cycle order."
+        },
+        {
+          "id": "word-ladder",
+          "title": "Word Ladder",
+          "mechanic": "walk-graph",
+          "nodes": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "story": "Shortest path order."
+        }
+      ]
+    },
+    "Advanced Graphs": {
+      "problems": [
+        {
+          "id": "reconstruct",
+          "title": "Reconstruct Itinerary",
+          "mechanic": "walk-graph",
+          "nodes": [
+            0,
+            1,
+            2
+          ],
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "story": "Euler path."
+        },
+        {
+          "id": "min-cost",
+          "title": "Min Cost Connect",
+          "mechanic": "walk-graph",
+          "nodes": [
+            0,
+            1,
+            2
+          ],
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "story": "MST order."
+        },
+        {
+          "id": "network-delay",
+          "title": "Network Delay",
+          "mechanic": "walk-graph",
+          "nodes": [
+            1,
+            2,
+            3
+          ],
+          "order": [
+            1,
+            2,
+            3
+          ],
+          "story": "Shortest path."
+        },
+        {
+          "id": "swim",
+          "title": "Swim Rising Water",
+          "mechanic": "walk-graph",
+          "nodes": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "story": "Minimax order."
+        },
+        {
+          "id": "alien-dict",
+          "title": "Alien Dictionary",
+          "mechanic": "walk-graph",
+          "nodes": [
+            0,
+            1,
+            2
+          ],
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "story": "Topo order."
+        }
+      ]
+    },
+    "1D Dynamic Programming": {
+      "problems": [
+        {
+          "id": "climbing",
+          "title": "Climbing Stairs",
+          "mechanic": "simulate-run",
+          "steps": [
+            [
+              "1 step?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ],
+            [
+              "2 steps?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ]
+          ],
+          "story": "Count ways up."
+        },
+        {
+          "id": "house-robber",
+          "title": "House Robber",
+          "mechanic": "simulate-run",
+          "steps": [
+            [
+              "Rob house 1?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ],
+            [
+              "Rob house 3?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ]
+          ],
+          "story": "Max loot."
+        },
+        {
+          "id": "house-robber-ii",
+          "title": "House Robber II",
+          "mechanic": "simulate-run",
+          "steps": [
+            [
+              "Skip first?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ],
+            [
+              "Rob last?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ]
+          ],
+          "story": "Circular houses."
+        },
+        {
+          "id": "longest-pal",
+          "title": "Longest Palindromic",
+          "mechanic": "simulate-run",
+          "steps": [
+            [
+              "Expand?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ],
+            [
+              "Expand more?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ]
+          ],
+          "story": "Expand palindrome."
+        },
+        {
+          "id": "pal-substrings",
+          "title": "Palindromic Substrings",
+          "mechanic": "simulate-run",
+          "steps": [
+            [
+              "Count center?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ],
+            [
+              "Expand?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ]
+          ],
+          "story": "Count palindromes."
+        },
+        {
+          "id": "decode-ways",
+          "title": "Decode Ways",
+          "mechanic": "simulate-run",
+          "steps": [
+            [
+              "Take 1 digit?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ],
+            [
+              "Take 2 digits?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ]
+          ],
+          "story": "Count decodings."
+        },
+        {
+          "id": "coin-change",
+          "title": "Coin Change",
+          "mechanic": "simulate-run",
+          "steps": [
+            [
+              "Use 1?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ],
+            [
+              "Use 2?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ]
+          ],
+          "story": "Min coins."
+        },
+        {
+          "id": "max-product",
+          "title": "Max Product Subarray",
+          "mechanic": "simulate-run",
+          "steps": [
+            [
+              "Multiply?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ],
+            [
+              "Keep max?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ]
+          ],
+          "story": "Max product."
+        },
+        {
+          "id": "word-break",
+          "title": "Word Break",
+          "mechanic": "simulate-run",
+          "steps": [
+            [
+              "Cut word?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ],
+            [
+              "Cut next?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ]
+          ],
+          "story": "Segment word."
+        },
+        {
+          "id": "lis",
+          "title": "Longest Increasing Subseq",
+          "mechanic": "simulate-run",
+          "steps": [
+            [
+              "Take 1?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ],
+            [
+              "Take 3?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ]
+          ],
+          "story": "Increasing."
+        },
+        {
+          "id": "partition-equal",
+          "title": "Partition Equal Subset",
+          "mechanic": "simulate-run",
+          "steps": [
+            [
+              "Pick 1?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ],
+            [
+              "Pick 5?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ]
+          ],
+          "story": "Equal sum."
+        }
+      ]
+    },
+    "2D Dynamic Programming": {
+      "problems": [
+        {
+          "id": "unique-paths",
+          "title": "Unique Paths",
+          "mechanic": "simulate-run",
+          "steps": [
+            [
+              "Right?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ],
+            [
+              "Down?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ]
+          ],
+          "story": "Count paths."
+        },
+        {
+          "id": "lcs",
+          "title": "Longest Common Subseq",
+          "mechanic": "simulate-run",
+          "steps": [
+            [
+              "Match a?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ],
+            [
+              "Match b?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ]
+          ],
+          "story": "LCS."
+        },
+        {
+          "id": "edit-dist",
+          "title": "Edit Distance",
+          "mechanic": "simulate-run",
+          "steps": [
+            [
+              "Insert?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ],
+            [
+              "Delete?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ]
+          ],
+          "story": "Min edits."
+        },
+        {
+          "id": "coin-change-ii",
+          "title": "Coin Change II",
+          "mechanic": "simulate-run",
+          "steps": [
+            [
+              "Use 1?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ],
+            [
+              "Use 2?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ]
+          ],
+          "story": "Count ways."
+        },
+        {
+          "id": "target-sum",
+          "title": "Target Sum",
+          "mechanic": "simulate-run",
+          "steps": [
+            [
+              "Add 1?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ],
+            [
+              "Subtract 1?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ]
+          ],
+          "story": "Ways to target."
+        },
+        {
+          "id": "interleave",
+          "title": "Interleaving String",
+          "mechanic": "simulate-run",
+          "steps": [
+            [
+              "Take from a?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ],
+            [
+              "Take from b?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ]
+          ],
+          "story": "Interleave."
+        },
+        {
+          "id": "burst-balloons",
+          "title": "Burst Balloons",
+          "mechanic": "simulate-run",
+          "steps": [
+            [
+              "Burst 1?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ],
+            [
+              "Burst 5?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ]
+          ],
+          "story": "Max coins."
+        }
+      ]
+    },
+    "Greedy": {
+      "problems": [
+        {
+          "id": "max-subarray",
+          "title": "Maximum Subarray",
+          "mechanic": "simulate-run",
+          "steps": [
+            [
+              "Add 2?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ],
+            [
+              "Add -1?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ]
+          ],
+          "story": "Max sum."
+        },
+        {
+          "id": "jump-game",
+          "title": "Jump Game",
+          "mechanic": "simulate-run",
+          "steps": [
+            [
+              "Jump 2?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ],
+            [
+              "Jump 1?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ]
+          ],
+          "story": "Reach end."
+        },
+        {
+          "id": "jump-game-ii",
+          "title": "Jump Game II",
+          "mechanic": "simulate-run",
+          "steps": [
+            [
+              "Jump far?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ],
+            [
+              "Jump again?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ]
+          ],
+          "story": "Min jumps."
+        },
+        {
+          "id": "gas-station",
+          "title": "Gas Station",
+          "mechanic": "simulate-run",
+          "steps": [
+            [
+              "Start 1?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ],
+            [
+              "Start 3?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ]
+          ],
+          "story": "Full circle."
+        },
+        {
+          "id": "hand-straights",
+          "title": "Hand of Straights",
+          "mechanic": "simulate-run",
+          "steps": [
+            [
+              "Play 1?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ],
+            [
+              "Play 2?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ]
+          ],
+          "story": "Group runs."
+        },
+        {
+          "id": "merge-triplets",
+          "title": "Merge Triplets",
+          "mechanic": "simulate-run",
+          "steps": [
+            [
+              "Take 1?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ],
+            [
+              "Take 2?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ]
+          ],
+          "story": "Match target."
+        }
+      ]
+    },
+    "Intervals": {
+      "problems": [
+        {
+          "id": "insert-interval",
+          "title": "Insert Interval",
+          "mechanic": "pick-window",
+          "arr": [
+            1,
+            3,
+            6,
+            9
+          ],
+          "k": 2,
+          "story": "Merge intervals window."
+        },
+        {
+          "id": "merge-intervals",
+          "title": "Merge Intervals",
+          "mechanic": "pick-window",
+          "arr": [
+            1,
+            4,
+            2,
+            3
+          ],
+          "k": 2,
+          "story": "Merge window."
+        },
+        {
+          "id": "non-overlap",
+          "title": "Non-overlapping",
+          "mechanic": "pick-window",
+          "arr": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "k": 2,
+          "story": "Keep non-overlapping."
+        },
+        {
+          "id": "meeting-rooms",
+          "title": "Meeting Rooms",
+          "mechanic": "pick-window",
+          "arr": [
+            0,
+            30,
+            5,
+            10
+          ],
+          "k": 2,
+          "story": "Check overlap."
+        }
+      ]
+    },
+    "Math & Matrix": {
+      "problems": [
+        {
+          "id": "rotate-image",
+          "title": "Rotate Image",
+          "mechanic": "simulate-run",
+          "steps": [
+            [
+              "Transpose?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ],
+            [
+              "Reverse?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ]
+          ],
+          "story": "Rotate matrix."
+        },
+        {
+          "id": "spiral",
+          "title": "Spiral Matrix",
+          "mechanic": "simulate-run",
+          "steps": [
+            [
+              "Go right?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ],
+            [
+              "Go down?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ]
+          ],
+          "story": "Spiral order."
+        },
+        {
+          "id": "set-zeroes",
+          "title": "Set Matrix Zeroes",
+          "mechanic": "simulate-run",
+          "steps": [
+            [
+              "Mark row?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ],
+            [
+              "Mark col?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ]
+          ],
+          "story": "Zero rows and cols."
+        },
+        {
+          "id": "happy-number",
+          "title": "Happy Number",
+          "mechanic": "simulate-run",
+          "steps": [
+            [
+              "Square digits?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ],
+            [
+              "Repeat?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ]
+          ],
+          "story": "To 1."
+        },
+        {
+          "id": "plus-one",
+          "title": "Plus One",
+          "mechanic": "simulate-run",
+          "steps": [
+            [
+              "Carry?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ],
+            [
+              "Done?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ]
+          ],
+          "story": "Add 1."
+        },
+        {
+          "id": "pow",
+          "title": "Pow(x,n)",
+          "mechanic": "simulate-run",
+          "steps": [
+            [
+              "Square?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ],
+            [
+              "Multiply?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ]
+          ],
+          "story": "Fast power."
+        },
+        {
+          "id": "multiply-strings",
+          "title": "Multiply Strings",
+          "mechanic": "simulate-run",
+          "steps": [
+            [
+              "Multiply digits?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ],
+            [
+              "Carry?",
+              [
+                "Yes",
+                "No"
+              ],
+              "Yes"
+            ]
+          ],
+          "story": "Product."
+        }
+      ]
+    },
+    "Bit Tricks": {
+      "problems": [
+        {
+          "id": "single-number",
+          "title": "Single Number",
+          "mechanic": "pick-pair",
+          "arr": [
+            4,
+            1,
+            2,
+            1,
+            2
+          ],
+          "target": 4,
+          "story": "Find unique pair.",
+          "hint": "Pair equal"
+        },
+        {
+          "id": "num-bits",
+          "title": "Number of 1 Bits",
+          "mechanic": "pick-pair",
+          "arr": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "target": 3,
+          "story": "Pair to 3.",
+          "hint": "1 + 1"
+        },
+        {
+          "id": "counting-bits",
+          "title": "Counting Bits",
+          "mechanic": "pick-pair",
+          "arr": [
+            0,
+            1,
+            1,
+            2
+          ],
+          "target": 2,
+          "story": "Pair to 2.",
+          "hint": "1 + 1"
+        },
+        {
+          "id": "reverse-bits",
+          "title": "Reverse Bits",
+          "mechanic": "pick-pair",
+          "arr": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "target": 2,
+          "story": "Pair to 2.",
+          "hint": "1 + 1"
+        },
+        {
+          "id": "missing-number",
+          "title": "Missing Number",
+          "mechanic": "pick-pair",
+          "arr": [
+            3,
+            0,
+            1
+          ],
+          "target": 2,
+          "story": "Pair to 2.",
+          "hint": "0 + 2"
+        },
+        {
+          "id": "sum-two",
+          "title": "Sum of Two Integers",
+          "mechanic": "pick-pair",
+          "arr": [
+            1,
+            2
+          ],
+          "target": 3,
+          "story": "Pair to 3.",
+          "hint": "1 + 2"
+        }
+      ]
+    }
+  }
+}

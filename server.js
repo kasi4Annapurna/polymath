@@ -10,7 +10,7 @@ http.createServer((req, res) => {
   if (req.url === '/api/ai') return ai(req, res);
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.end(fs.readFileSync(path.join(__dirname, 'public', 'index.html')));
-}).listen(port, '127.0.0.1', () => {
+}).listen(port, '0.0.0.0', () => {
   console.log('Open http://localhost:' + port);
   if (!process.env.WIRESEAL_API_KEY) console.log('No key in key.txt: games work, AI does not.');
 });

@@ -1,5 +1,5 @@
 ﻿const app = document.getElementById('app');
-let RAW = null, curPattern = null, curProblem = null;
+let RAW = null, curPattern = null, curProblem = null, activeTimer = null;
 
 function toast(m) {
   let t = document.querySelector('.toast');
@@ -7,9 +7,10 @@ function toast(m) {
   t.textContent = m; t.classList.add('show');
   setTimeout(() => t.classList.remove('show'), 1600);
 }
-function cleared() { try { return JSON.parse(localStorage.getItem('pm_games_done') || '[]'); } catch { return []; } }
-function markDone(id) { const c = cleared(); if (!c.includes(id)) { c.push(id); localStorage.setItem('pm_games_done', JSON.stringify(c)); } }
+function cleared() { try { return JSON.parse(localStorage.getItem('pm_arcade_done') || '[]'); } catch { return []; } }
+function markDone(id) { const c = cleared(); if (!c.includes(id)) { c.push(id); localStorage.setItem('pm_arcade_done', JSON.stringify(c)); } }
 function isDone(id) { return cleared().includes(id); }
+function stopTimer() { if (activeTimer) { clearInterval(activeTimer); activeTimer = null; } }
 function updateOverall() {
   const c = cleared(); let total = 0, done = 0;
   Object.values(RAW.patterns).forEach(p => p.problems.forEach(x => { total++; if (c.includes(x.id)) done++; }));
@@ -17,8 +18,8 @@ function updateOverall() {
 }
 
 function renderHome() {
-  app.innerHTML = '';
-  const h = document.createElement('h2'); h.textContent = 'Pattern Worlds'; app.appendChild(h);
+  stopTimer(); app.innerHTML = '';
+  const h = document.createElement('h2'); h.textContent = 'Choose a Pattern World'; app.appendChild(h);
   const grid = document.createElement('div'); grid.className = 'home-grid';
   const c = cleared();
   Object.entries(RAW.patterns).forEach(([pat, info]) => {
@@ -27,17 +28,16 @@ function renderHome() {
     const pct = Math.round((done / info.problems.length) * 100);
     const card = document.createElement('div'); card.className = 'world';
     card.innerHTML = '<h3>' + th.emoji + ' ' + pat + '</h3>' +
-      '<div class="meta">Game: ' + th.game + ' · ' + done + '/' + info.problems.length + ' cleared</div>' +
+      '<div style="font-size:12px;color:#a5b4fc">Game: ' + th.game + ' · ' + done + '/' + info.problems.length + '</div>' +
       '<div class="bar"><i style="width:' + pct + '%"></i></div>';
     card.onclick = () => renderPattern(pat);
     grid.appendChild(card);
   });
-  app.appendChild(grid);
-  updateOverall();
+  app.appendChild(grid); updateOverall();
 }
 
 function renderPattern(pat) {
-  curPattern = pat; app.innerHTML = '';
+  stopTimer(); curPattern = pat; app.innerHTML = '';
   const th = THEMES[pat] || { emoji: '🎮', game: 'Game' };
   const top = document.createElement('div'); top.className = 'topbar';
   const back = document.createElement('button'); back.className = 'btn'; back.textContent = '← Home'; back.onclick = renderHome;
@@ -56,7 +56,7 @@ function renderPattern(pat) {
 }
 
 function renderGame(pat, p) {
-  app.innerHTML = '';
+  stopTimer(); app.innerHTML = '';
   const th = THEMES[pat] || { emoji: '🎮', game: 'Game' };
   const top = document.createElement('div'); top.className = 'topbar';
   const back = document.createElement('button'); back.className = 'btn'; back.textContent = '← Back'; back.onclick = () => renderPattern(pat);
@@ -65,61 +65,52 @@ function renderGame(pat, p) {
 
   const arcade = document.createElement('div'); arcade.className = 'arcade'; app.appendChild(arcade);
   const hud = document.createElement('div'); hud.className = 'hud';
+  const leftHud = document.createElement('div'); leftHud.className = 'hud-left';
   const hearts = document.createElement('div'); hearts.className = 'hearts'; hearts.textContent = '❤️❤️❤️';
+  const timerEl = document.createElement('div'); timerEl.className = 'timer'; timerEl.textContent = '⏱️ 30s';
+  leftHud.appendChild(hearts); leftHud.appendChild(timerEl);
   const score = document.createElement('div'); score.className = 'score';
-  hud.appendChild(hearts); hud.appendChild(score); arcade.appendChild(hud);
+  hud.appendChild(leftHud); hud.appendChild(score); arcade.appendChild(hud);
 
-  const board = document.createElement('div'); board.className = 'board'; arcade.appendChild(board);
+  // HORIZONTAL TRACK
+  const track = document.createElement('div'); track.className = 'track'; arcade.appendChild(track);
   const msg = document.createElement('div'); msg.className = 'msg'; arcade.appendChild(msg);
 
-  // Pick visual game by pattern
-  if (pat === 'Sliding Window' || pat === 'Intervals') {
-    startStreetLamps(board, msg, hearts, score, p);
-  } else if (pat === 'Arrays & Hashing') {
-    startJuiceStall(board, msg, hearts, score, p);
-  } else if (pat === 'Two Pointers') {
-    startPointerPeek(board, msg, hearts, score, p);
-  } else if (pat === 'Greedy') {
-    startCandyStreak(board, msg, hearts, score, p);
-  } else if (pat.startsWith('1D') || pat.startsWith('2D')) {
-    startRocketFuel(board, msg, hearts, score, p);
-  } else if (pat === 'Stack') {
-    startStackTower(board, msg, hearts, score, p);
-  } else if (pat === 'Binary Search') {
-    startLampSearch(board, msg, hearts, score, p);
-  } else if (pat === 'Linked List') {
-    startChainWalk(board, msg, hearts, score, p);
-  } else if (pat === 'Trees' || pat === 'Tries' || pat === 'Heap') {
-    startTreeClimb(board, msg, hearts, score, p);
-  } else if (pat.includes('Graphs')) {
-    startWebCrawler(board, msg, hearts, score, p);
-  } else if (pat === 'Backtracking') {
-    startPuzzlePath(board, msg, hearts, score, p);
-  } else if (pat === 'Math & Matrix') {
-    startNumberMaze(board, msg, hearts, score, p);
-  } else {
-    startBitSparks(board, msg, hearts, score, p);
-  }
+  if (pat === 'Sliding Window' || pat === 'Intervals') startStreetLamps(track, msg, hearts, score, p);
+  else if (pat === 'Arrays & Hashing') startJuiceStall(track, msg, hearts, score, p);
+  else if (pat === 'Two Pointers') startPointerPeek(track, msg, hearts, score, p);
+  else if (pat === 'Greedy') startCandyStreak(track, msg, hearts, score, p);
+  else if (pat.startsWith('1D') || pat.startsWith('2D')) startRocketFuel(track, msg, hearts, score, p);
+  else if (pat === 'Stack') startStackTower(track, msg, hearts, score, p);
+  else if (pat === 'Binary Search') startLampSearch(track, msg, hearts, score, p);
+  else if (pat === 'Linked List') startChainWalk(track, msg, hearts, score, p);
+  else if (pat === 'Trees' || pat === 'Tries' || pat === 'Heap') startTreeClimb(track, msg, hearts, score, p);
+  else if (pat.includes('Graphs')) startWebCrawler(track, msg, hearts, score, p);
+  else if (pat === 'Backtracking') startPuzzlePath(track, msg, hearts, score, p);
+  else if (pat === 'Math & Matrix') startNumberMaze(track, msg, hearts, score, p);
+  else startBitSparks(track, msg, hearts, score, p);
 }
 
-// ---------- 1. STREET LAMPS (Sliding Window / Intervals) ----------
-function startStreetLamps(board, msg, hearts, score, p) {
+// HORIZONTAL GAMES (left-to-right lanes, timed, visual!)
+
+function startStreetLamps(track, msg, hearts, score, p) {
   const lamps = p.lamps || [1, 1, 1, 0, 1, 0, 0, 1, 1, 1];
   const k = p.k !== undefined ? p.k : 1;
   let left = 0, right = 0, zeros = lamps[0] === 0 ? 1 : 0, best = 1;
-  hearts.textContent = '❤️❤️❤️';
-  score.textContent = 'Lit: 1 · Best: 1';
-  msg.textContent = p.story || 'You can fix ' + k + ' broken lamp. Grow the lit window to find the longest stretch!';
+  score.textContent = 'Best: 1';
+  msg.textContent = '💡 Street Lamps: tap Grow ▶ to slide the glowing window right. You can fix ' + k + ' broken lamp!';
 
   function draw() {
-    board.innerHTML = '';
+    track.innerHTML = '';
     lamps.forEach((v, i) => {
       const t = document.createElement('div'); t.className = 'tile';
       if (i >= left && i <= right) t.classList.add(v === 0 ? 'fixed' : 'lit');
-      t.textContent = v === 1 ? '💡' : '🌑';
-      board.appendChild(t);
+      t.innerHTML = '<div>' + (v === 1 ? '💡' : '🌑') + '</div><div class="sub">' + (i + 1) + '</div>';
+      track.appendChild(t);
     });
     score.textContent = 'Lit: ' + (right - left + 1) + ' · Best: ' + best;
+    // horizontal scroll follow
+    track.scrollTo({ left: Math.max(0, right * 82 - 200), behavior: 'smooth' });
   }
 
   const controls = document.createElement('div'); controls.className = 'controls';
@@ -130,30 +121,26 @@ function startStreetLamps(board, msg, hearts, score, p) {
     while (zeros > k) { if (lamps[left] === 0) zeros--; left++; }
     if (right - left + 1 > best) best = right - left + 1;
     draw();
-    if (right === lamps.length - 1) { toast('Cleared! Best: ' + best); markDone(p.id); updateOverall(); }
+    if (right === lamps.length - 1) { toast('Street Lamps Cleared! 🏆 Best: ' + best); markDone(p.id); updateOverall(); }
   };
   const shrink = document.createElement('button'); shrink.className = 'btn'; shrink.textContent = '◀ Shrink';
   shrink.onclick = () => { if (left < right) { if (lamps[left] === 0) zeros--; left++; draw(); } };
   const retry = document.createElement('button'); retry.className = 'btn'; retry.textContent = '🔄 Try again';
   retry.onclick = () => { left = 0; right = 0; zeros = lamps[0] === 0 ? 1 : 0; best = 1; draw(); };
-  const hint = document.createElement('button'); hint.className = 'btn'; hint.textContent = '💡 Hint';
-  hint.onclick = () => toast(p.hint || 'Expand window and skip extra broken lamps.');
-  controls.appendChild(grow); controls.appendChild(shrink); controls.appendChild(retry); controls.appendChild(hint);
-  arcadeControls(board, controls);
+  controls.appendChild(grow); controls.appendChild(shrink); controls.appendChild(retry);
+  track.parentElement.appendChild(controls);
   draw();
 }
 
-// ---------- 2. JUICE STALL (Arrays & Hashing) ----------
-function startJuiceStall(board, msg, hearts, score, p) {
-  const arr = p.arr || [2, 7, 11, 15];
-  const target = p.target || 9;
+function startJuiceStall(track, msg, hearts, score, p) {
+  const arr = p.arr || [2, 7, 11, 15]; const target = p.target || 9;
   let picked = [], lives = 3;
-  hearts.textContent = '❤️❤️❤️';
   score.textContent = 'Target: ' + target;
   msg.textContent = '🧃 Tap two juice cups that add up to ' + target + '!';
-  board.innerHTML = '';
+  track.innerHTML = '';
   arr.forEach((v, i) => {
-    const t = document.createElement('div'); t.className = 'tile'; t.textContent = '🧃' + v;
+    const t = document.createElement('div'); t.className = 'tile';
+    t.innerHTML = '<div>🧃</div><div class="sub">' + v + '</div>';
     t.onclick = () => {
       if (t.classList.contains('good')) return;
       if (picked.includes(i)) { picked = picked.filter(x => x !== i); t.classList.remove('active'); return; }
@@ -161,98 +148,85 @@ function startJuiceStall(board, msg, hearts, score, p) {
       if (picked.length === 2) {
         const [a, b] = picked;
         if (arr[a] + arr[b] === target) {
-          board.children[a].classList.replace('active', 'good');
-          board.children[b].classList.replace('active', 'good');
+          track.children[a].classList.replace('active', 'good');
+          track.children[b].classList.replace('active', 'good');
           toast('Juice combo! ' + arr[a] + ' + ' + arr[b] + ' = ' + target);
           markDone(p.id); updateOverall();
         } else {
-          board.children[a].classList.add('bad'); board.children[b].classList.add('bad');
+          track.children[a].classList.add('bad'); track.children[b].classList.add('bad');
           lives--; hearts.textContent = '❤️'.repeat(Math.max(lives, 0));
-          toast('Too sour! ' + (arr[a] + arr[b]) + ' ≠ ' + target);
           setTimeout(() => {
-            board.children[a].classList.remove('bad', 'active');
-            board.children[b].classList.remove('bad', 'active');
+            track.children[a].classList.remove('bad', 'active');
+            track.children[b].classList.remove('bad', 'active');
             picked = [];
           }, 500);
-          if (lives <= 0) { toast('Out of hearts!'); setTimeout(() => startJuiceStall(board, msg, hearts, score, p), 800); }
+          if (lives <= 0) { toast('Out of hearts!'); setTimeout(() => startJuiceStall(track, msg, hearts, score, p), 700); }
         }
       }
     };
-    board.appendChild(t);
+    track.appendChild(t);
   });
 }
 
-// ---------- 3. POINTER PEEK (Two Pointers) ----------
-function startPointerPeek(board, msg, hearts, score, p) {
-  const arr = p.arr || [1, 2, 4, 7, 11];
-  const target = p.target || 9;
-  let l = 0, r = arr.length - 1, lives = 3;
-  hearts.textContent = '❤️❤️❤️';
-  score.textContent = '🔍 ' + arr[l] + ' + ' + arr[r];
-  msg.textContent = 'Move the 🔍 pointers toward each other until sum = ' + target + '!';
-
+function startPointerPeek(track, msg, hearts, score, p) {
+  const arr = p.arr || [1, 2, 4, 7, 11]; const target = p.target || 9;
+  let l = 0, r = arr.length - 1;
+  msg.textContent = '🔍 Move the pointers along the lane to meet at sum = ' + target + '!';
   function draw() {
-    board.innerHTML = '';
+    track.innerHTML = '';
     arr.forEach((v, i) => {
-      const t = document.createElement('div'); t.className = 'tile'; t.textContent = v;
+      const t = document.createElement('div'); t.className = 'tile';
       if (i === l) t.classList.add('active');
       if (i === r) t.classList.add('fixed');
-      board.appendChild(t);
+      t.innerHTML = '<div>' + (i === l ? '👉' : i === r ? '👈' : '🔘') + '</div><div class="sub">' + v + '</div>';
+      track.appendChild(t);
     });
     score.textContent = 'Sum: ' + (arr[l] + arr[r]) + ' (target ' + target + ')';
-    if (arr[l] + arr[r] === target) {
-      toast('Pointer Match! 🎯 ' + arr[l] + ' + ' + arr[r] + ' = ' + target);
-      markDone(p.id); updateOverall();
-    }
+    if (arr[l] + arr[r] === target) { toast('Pointer Match! 🎯'); markDone(p.id); updateOverall(); }
   }
-
   const controls = document.createElement('div'); controls.className = 'controls';
   const moveL = document.createElement('button'); moveL.className = 'btn primary'; moveL.textContent = 'Move Left ▶';
   moveL.onclick = () => { if (l < r) { l++; draw(); } };
   const moveR = document.createElement('button'); moveR.className = 'btn'; moveR.textContent = '◀ Move Right';
   moveR.onclick = () => { if (l < r) { r--; draw(); } };
-  const retry = document.createElement('button'); retry.className = 'btn'; retry.textContent = '🔄 Try again';
+  const retry = document.createElement('button'); retry.className = 'btn'; retry.textContent = '🔄 Retry';
   retry.onclick = () => { l = 0; r = arr.length - 1; draw(); };
   controls.appendChild(moveL); controls.appendChild(moveR); controls.appendChild(retry);
-  arcadeControls(board, controls);
+  track.parentElement.appendChild(controls);
   draw();
 }
 
-// ---------- 4. CANDY STREAK (Greedy) ----------
-function startCandyStreak(board, msg, hearts, score, p) {
-  const arr = p.arr || [1, 1, 0, 1, 1];
-  let i = 0, streak = 0, best = 0;
-  hearts.textContent = '❤️❤️❤️';
-  score.textContent = 'Streak: 0 · Best: 0';
-  msg.textContent = '🍬 Tap candies in order to build the longest streak!';
-  board.innerHTML = '';
+function startCandyStreak(track, msg, hearts, score, p) {
+  const arr = p.arr || [1, 1, 0, 1, 1]; let i = 0, streak = 0, best = 0;
+  msg.textContent = '🍬 Tap candies left-to-right to build the longest streak!';
+  track.innerHTML = '';
   arr.forEach((v, idx) => {
-    const t = document.createElement('div'); t.className = 'tile'; t.textContent = '🍬' + v;
+    const t = document.createElement('div'); t.className = 'tile';
+    t.innerHTML = '<div>🍬</div><div class="sub">' + v + '</div>';
     t.onclick = () => {
-      if (idx !== i) { t.classList.add('bad'); setTimeout(() => t.classList.remove('bad'), 400); toast('Tap candy #' + (i + 1)); return; }
+      if (idx !== i) { t.classList.add('bad'); setTimeout(() => t.classList.remove('bad'), 400); toast('Next candy #' + (i + 1)); return; }
       t.classList.add('good'); i++;
-      streak = v === 1 ? streak + 1 : 0;
-      if (streak > best) best = streak;
+      streak = v === 1 ? streak + 1 : 0; if (streak > best) best = streak;
       score.textContent = 'Streak: ' + streak + ' · Best: ' + best;
       if (i === arr.length) { toast('Candy Streak Best: ' + best + ' 🎉'); markDone(p.id); updateOverall(); }
     };
-    board.appendChild(t);
+    track.appendChild(t);
   });
 }
 
-// ---------- 5. ROCKET FUEL (1D / 2D DP) ----------
-function startRocketFuel(board, msg, hearts, score, p) {
-  const steps = p.steps || [['Launch?', ['🚀 Boost', '🛑 Stop'], '🚀 Boost'], ['Steer?', ['⬅️ Left', '➡️ Right'], '➡️ Right']];
-  let idx = 0, lives = 3, fuel = 100;
-  hearts.textContent = '❤️❤️❤️';
+function startRocketFuel(track, msg, hearts, score, p) {
+  const steps = p.steps || [['🚀 Boost?', ['🚀 Boost', '🛑 Stop'], '🚀 Boost'], ['Steer?', ['⬅️ Left', '➡️ Right'], '➡️ Right']];
+  let idx = 0, fuel = 100, lives = 3;
   score.textContent = 'Fuel: 100%';
-  msg.textContent = '🚀 Choose the right action to fly the rocket!';
-
+  msg.textContent = '🚀 Fly the rocket across the lane!';
   function draw() {
     const [q, choices, answer] = steps[idx];
-    board.innerHTML = '';
-    const rocket = document.createElement('div'); rocket.className = 'tile'; rocket.style.width = '110px'; rocket.textContent = '🚀';
-    board.appendChild(rocket);
+    track.innerHTML = '';
+    const rocket = document.createElement('div'); rocket.className = 'tile active'; rocket.style.width = '100px'; rocket.textContent = '🚀';
+    track.appendChild(rocket);
+    for (let i = 0; i < 5; i++) {
+      const star = document.createElement('div'); star.className = 'tile dim'; star.textContent = '✨'; track.appendChild(star);
+    }
     const controls = document.createElement('div'); controls.className = 'controls';
     choices.forEach(c => {
       const b = document.createElement('button'); b.className = 'btn'; b.textContent = c;
@@ -260,52 +234,48 @@ function startRocketFuel(board, msg, hearts, score, p) {
         if (c === answer) {
           b.classList.add('primary'); idx++; fuel -= 10;
           score.textContent = 'Fuel: ' + Math.max(fuel, 0) + '%';
-          if (idx >= steps.length) { toast('🚀 Rocket reached orbit! 🏆'); markDone(p.id); updateOverall(); }
+          if (idx >= steps.length) { toast('Rocket reached orbit! 🏆'); markDone(p.id); updateOverall(); }
           else setTimeout(draw, 250);
         } else {
           lives--; hearts.textContent = '❤️'.repeat(Math.max(lives, 0));
-          toast('Rocket stumbled! Try again');
-          if (lives <= 0) { toast('Out of fuel! Restarting'); setTimeout(() => { lives = 3; idx = 0; fuel = 100; draw(); }, 800); }
+          toast('Rocket stumbled!');
+          if (lives <= 0) { toast('Restarting!'); setTimeout(() => { lives = 3; idx = 0; fuel = 100; draw(); }, 700); }
         }
       };
       controls.appendChild(b);
     });
-    board.appendChild(controls);
+    track.parentElement.appendChild(controls);
   }
   draw();
 }
 
-// ---------- 6. STACK TOWER (Stack) ----------
-function startStackTower(board, msg, hearts, score, p) {
-  const tokens = (p.tokens || '(())').split('');
-  let idx = 0;
-  hearts.textContent = '❤️❤️❤️';
+function startStackTower(track, msg, hearts, score, p) {
+  const tokens = (p.tokens || '(())').split(''); let idx = 0;
   score.textContent = '0 / ' + tokens.length;
-  msg.textContent = '🧱 Tap the blocks in order to build the Stack Tower!';
-  board.innerHTML = '';
+  msg.textContent = '🧱 Tap blocks left-to-right to build the tower!';
+  track.innerHTML = '';
   tokens.forEach((ch, i) => {
-    const t = document.createElement('div'); t.className = 'tile'; t.textContent = '🧱' + ch;
+    const t = document.createElement('div'); t.className = 'tile';
+    t.innerHTML = '<div>🧱</div><div class="sub">' + ch + '</div>';
     t.onclick = () => {
       if (i !== idx) { t.classList.add('bad'); setTimeout(() => t.classList.remove('bad'), 400); toast('Tap block #' + (idx + 1)); return; }
       t.classList.add('good'); idx++;
       score.textContent = idx + ' / ' + tokens.length;
       if (idx === tokens.length) { toast('Stack Tower Complete! 🏆'); markDone(p.id); updateOverall(); }
     };
-    board.appendChild(t);
+    track.appendChild(t);
   });
 }
 
-// ---------- 7. LAMP SEARCH (Binary Search) ----------
-function startLampSearch(board, msg, hearts, score, p) {
-  const arr = p.arr || [1, 3, 5, 7, 9, 11];
-  const target = p.target || 7;
+function startLampSearch(track, msg, hearts, score, p) {
+  const arr = p.arr || [1, 3, 5, 7, 9, 11]; const target = p.target || 7;
   let lo = 0, hi = arr.length - 1;
-  hearts.textContent = '❤️❤️❤️';
   score.textContent = 'Find: ' + target;
   msg.textContent = '🔎 Tap the middle lamp to binary search for ' + target + '!';
-  board.innerHTML = '';
+  track.innerHTML = '';
   arr.forEach((v, i) => {
-    const t = document.createElement('div'); t.className = 'tile'; t.textContent = '💡' + v;
+    const t = document.createElement('div'); t.className = 'tile';
+    t.innerHTML = '<div>💡</div><div class="sub">' + v + '</div>';
     t.onclick = () => {
       const mid = Math.floor((lo + hi) / 2);
       if (i !== mid) { t.classList.add('bad'); setTimeout(() => t.classList.remove('bad'), 400); toast('Tap middle lamp: ' + arr[mid]); return; }
@@ -313,18 +283,15 @@ function startLampSearch(board, msg, hearts, score, p) {
       else if (v < target) { lo = mid + 1; t.classList.add('dim'); toast(v + ' < ' + target + ' → right'); }
       else { hi = mid - 1; t.classList.add('dim'); toast(v + ' > ' + target + ' → left'); }
     };
-    board.appendChild(t);
+    track.appendChild(t);
   });
 }
 
-// ---------- 8. CHAIN WALK (Linked List) ----------
-function startChainWalk(board, msg, hearts, score, p) {
-  const arr = p.arr || [1, 2, 3, 4];
-  let idx = 0;
-  hearts.textContent = '❤️❤️❤️';
+function startChainWalk(track, msg, hearts, score, p) {
+  const arr = p.arr || [1, 2, 3, 4]; let idx = 0;
   score.textContent = '0 / ' + arr.length;
-  msg.textContent = '🔗 Walk the chain by tapping nodes in order!';
-  board.innerHTML = '';
+  msg.textContent = '🔗 Walk the chain left-to-right!';
+  track.innerHTML = '';
   arr.forEach((v, i) => {
     const n = document.createElement('div'); n.className = 'node'; n.textContent = '🔗 ' + v;
     n.onclick = () => {
@@ -333,20 +300,16 @@ function startChainWalk(board, msg, hearts, score, p) {
       score.textContent = idx + ' / ' + arr.length;
       if (idx === arr.length) { toast('Chain Complete! ⛓️'); markDone(p.id); updateOverall(); }
     };
-    board.appendChild(n);
-    if (i < arr.length - 1) { const a = document.createElement('span'); a.className = 'arrow'; a.textContent = '→'; board.appendChild(a); }
+    track.appendChild(n);
+    if (i < arr.length - 1) { const a = document.createElement('span'); a.className = 'arrow'; a.textContent = '→'; track.appendChild(a); }
   });
 }
 
-// ---------- 9. TREE CLIMB (Trees / Tries / Heap) ----------
-function startTreeClimb(board, msg, hearts, score, p) {
-  const nodes = p.nodes || [2, 1, 3];
-  const order = p.order || [...nodes].sort((a, b) => a - b);
-  let idx = 0;
-  hearts.textContent = '❤️❤️❤️';
+function startTreeClimb(track, msg, hearts, score, p) {
+  const nodes = p.nodes || [2, 1, 3]; const order = p.order || [...nodes].sort((a, b) => a - b); let idx = 0;
   score.textContent = '0 / ' + order.length;
-  msg.textContent = '🌳 Climb the tree by tapping nodes in the right order!';
-  board.innerHTML = '';
+  msg.textContent = '🌳 Tap tree nodes in the right order!';
+  track.innerHTML = '';
   nodes.forEach(v => {
     const n = document.createElement('div'); n.className = 'node'; n.textContent = '🌳 ' + v;
     n.onclick = () => {
@@ -355,19 +318,16 @@ function startTreeClimb(board, msg, hearts, score, p) {
       score.textContent = idx + ' / ' + order.length;
       if (idx === order.length) { toast('Tree Climb Complete! 🌟'); markDone(p.id); updateOverall(); }
     };
-    board.appendChild(n);
+    track.appendChild(n);
+    if (idx < order.length) { const a = document.createElement('span'); a.className = 'arrow'; a.textContent = '→'; track.appendChild(a); }
   });
 }
 
-// ---------- 10. WEB CRAWLER (Graphs / Advanced Graphs) ----------
-function startWebCrawler(board, msg, hearts, score, p) {
-  const nodes = p.nodes || [0, 1, 2, 3];
-  const order = p.order || nodes;
-  let idx = 0;
-  hearts.textContent = '❤️❤️❤️';
+function startWebCrawler(track, msg, hearts, score, p) {
+  const nodes = p.nodes || [0, 1, 2, 3]; const order = p.order || nodes; let idx = 0;
   score.textContent = '0 / ' + order.length;
-  msg.textContent = '🕸️ Crawl the web by tapping nodes in BFS/DFS order!';
-  board.innerHTML = '';
+  msg.textContent = '🕸️ Crawl nodes in traversal order!';
+  track.innerHTML = '';
   nodes.forEach(v => {
     const n = document.createElement('div'); n.className = 'node'; n.textContent = '🕸️ ' + v;
     n.onclick = () => {
@@ -376,91 +336,76 @@ function startWebCrawler(board, msg, hearts, score, p) {
       score.textContent = idx + ' / ' + order.length;
       if (idx === order.length) { toast('Web Crawl Complete! 🕸️'); markDone(p.id); updateOverall(); }
     };
-    board.appendChild(n);
+    track.appendChild(n);
+    if (idx < order.length) { const a = document.createElement('span'); a.className = 'arrow'; a.textContent = '→'; track.appendChild(a); }
   });
 }
 
-// ---------- 11. PUZZLE PATH (Backtracking) ----------
-function startPuzzlePath(board, msg, hearts, score, p) {
-  const steps = p.steps || [['Place piece?', ['🧩 Place', '⏭️ Skip'], '🧩 Place']];
-  let idx = 0, lives = 3;
-  hearts.textContent = '❤️❤️❤️';
-  score.textContent = 'Step 1 / ' + steps.length;
-  msg.textContent = '🧩 Choose the right move to solve the puzzle path!';
-
+function startPuzzlePath(track, msg, hearts, score, p) {
+  const steps = p.steps || [['Place piece?', ['🧩 Place', '⏭️ Skip'], '🧩 Place']]; let idx = 0;
+  msg.textContent = '🧩 Pick moves to solve the horizontal path!';
   function draw() {
     const [q, choices, answer] = steps[idx];
-    board.innerHTML = '';
-    const piece = document.createElement('div'); piece.className = 'tile'; piece.style.width = '100px'; piece.textContent = '🧩';
-    board.appendChild(piece);
+    track.innerHTML = '';
+    for (let i = 0; i < steps.length; i++) {
+      const t = document.createElement('div'); t.className = 'tile' + (i < idx ? ' good' : i === idx ? ' active' : ' dim');
+      t.textContent = i < idx ? '✅' : '🧩'; track.appendChild(t);
+    }
     const controls = document.createElement('div'); controls.className = 'controls';
     choices.forEach(c => {
       const b = document.createElement('button'); b.className = 'btn'; b.textContent = c;
       b.onclick = () => {
         if (c === answer) {
-          b.classList.add('primary'); idx++;
-          score.textContent = 'Step ' + Math.min(idx + 1, steps.length) + ' / ' + steps.length;
+          idx++; score.textContent = idx + ' / ' + steps.length;
           if (idx >= steps.length) { toast('Puzzle Solved! 🧩'); markDone(p.id); updateOverall(); }
-          else setTimeout(draw, 250);
+          else setTimeout(draw, 200);
         } else {
-          lives--; hearts.textContent = '❤️'.repeat(Math.max(lives, 0));
-          toast('Wrong path! Try again');
-          if (lives <= 0) { toast('Out of hearts! Restarting'); setTimeout(() => { lives = 3; idx = 0; draw(); }, 800); }
+          toast('Try again!');
         }
       };
       controls.appendChild(b);
     });
-    board.appendChild(controls);
+    track.parentElement.appendChild(controls);
   }
   draw();
 }
 
-// ---------- 12. NUMBER MAZE (Math & Matrix) ----------
-function startNumberMaze(board, msg, hearts, score, p) {
-  const steps = p.steps || [['Go right?', ['➡️ Right', '⬇️ Down'], '➡️ Right']];
-  let idx = 0, lives = 3;
-  hearts.textContent = '❤️❤️❤️';
-  score.textContent = '0 / ' + steps.length;
-  msg.textContent = '🔢 Navigate the Number Maze!';
-
+function startNumberMaze(track, msg, hearts, score, p) {
+  const steps = p.steps || [['Go right?', ['➡️ Right', '⬇️ Down'], '➡️ Right']]; let idx = 0;
+  msg.textContent = '🔢 Guide the number ball along the track!';
   function draw() {
     const [q, choices, answer] = steps[idx];
-    board.innerHTML = '';
-    const tile = document.createElement('div'); tile.className = 'tile'; tile.style.width = '100px'; tile.textContent = '🔢';
-    board.appendChild(tile);
+    track.innerHTML = '';
+    for (let i = 0; i < steps.length; i++) {
+      const t = document.createElement('div'); t.className = 'tile' + (i < idx ? ' good' : i === idx ? ' active' : ' dim');
+      t.textContent = '🔢'; track.appendChild(t);
+    }
     const controls = document.createElement('div'); controls.className = 'controls';
     choices.forEach(c => {
       const b = document.createElement('button'); b.className = 'btn'; b.textContent = c;
       b.onclick = () => {
         if (c === answer) {
-          b.classList.add('primary'); idx++;
-          score.textContent = idx + ' / ' + steps.length;
+          idx++; score.textContent = idx + ' / ' + steps.length;
           if (idx >= steps.length) { toast('Maze Complete! 🔢'); markDone(p.id); updateOverall(); }
-          else setTimeout(draw, 250);
-        } else {
-          lives--; hearts.textContent = '❤️'.repeat(Math.max(lives, 0));
-          toast('Wrong path!');
-          if (lives <= 0) { toast('Out of hearts!'); setTimeout(() => { lives = 3; idx = 0; draw(); }, 800); }
-        }
+          else setTimeout(draw, 200);
+        } else toast('Wrong turn!');
       };
       controls.appendChild(b);
     });
-    board.appendChild(controls);
+    track.parentElement.appendChild(controls);
   }
   draw();
 }
 
-// ---------- 13. BIT SPARKS (Bit Tricks) ----------
-function startBitSparks(board, msg, hearts, score, p) {
-  const arr = p.arr || [1, 1, 1, 0];
-  const target = p.target || 3;
+function startBitSparks(track, msg, hearts, score, p) {
+  const arr = p.arr || [1, 1, 1, 0]; const target = p.target || 3;
   let picked = [], lives = 3;
-  hearts.textContent = '❤️❤️❤️';
   score.textContent = 'Target: ' + target;
   msg.textContent = '⚡ Tap two sparks to match ' + target + '!';
-  board.innerHTML = '';
+  track.innerHTML = '';
   arr.forEach((v, i) => {
-    const t = document.createElement('div'); t.className = 'tile'; t.textContent = '⚡' + v;
+    const t = document.createElement('div'); t.className = 'tile';
+    t.innerHTML = '<div>⚡</div><div class="sub">' + v + '</div>';
     t.onclick = () => {
       if (t.classList.contains('good')) return;
       if (picked.includes(i)) { picked = picked.filter(x => x !== i); t.classList.remove('active'); return; }
@@ -468,31 +413,23 @@ function startBitSparks(board, msg, hearts, score, p) {
       if (picked.length === 2) {
         const [a, b] = picked;
         if (arr[a] + arr[b] === target) {
-          board.children[a].classList.replace('active', 'good');
-          board.children[b].classList.replace('active', 'good');
+          track.children[a].classList.replace('active', 'good');
+          track.children[b].classList.replace('active', 'good');
           toast('Bit match! ⚡'); markDone(p.id); updateOverall();
         } else {
-          board.children[a].classList.add('bad'); board.children[b].classList.add('bad');
+          track.children[a].classList.add('bad'); track.children[b].classList.add('bad');
           lives--; hearts.textContent = '❤️'.repeat(Math.max(lives, 0));
           setTimeout(() => {
-            board.children[a].classList.remove('bad', 'active');
-            board.children[b].classList.remove('bad', 'active');
+            track.children[a].classList.remove('bad', 'active');
+            track.children[b].classList.remove('bad', 'active');
             picked = [];
           }, 500);
-          if (lives <= 0) { toast('Out of hearts!'); setTimeout(() => startBitSparks(board, msg, hearts, score, p), 800); }
+          if (lives <= 0) { toast('Out of hearts!'); setTimeout(() => startBitSparks(track, msg, hearts, score, p), 700); }
         }
       }
     };
-    board.appendChild(t);
+    track.appendChild(t);
   });
 }
 
-// Helper to append controls under board
-function arcadeControls(board, controls) {
-  if (board.nextSibling) board.parentElement.insertBefore(controls, board.nextSibling);
-  else board.parentElement.appendChild(controls);
-}
-
-fetch('/problems.json').then(r => r.json()).then(d => {
-  RAW = d; renderHome();
-});
+fetch('/problems.json').then(r => r.json()).then(d => { RAW = d; renderHome(); });

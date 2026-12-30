@@ -122,7 +122,7 @@ function renderRound2(pat, p) {
   const wordsBox = document.createElement('div'); wordsBox.className = 'msg';
   wordsBox.style.borderLeftColor = '#fbbf24';
   wordsBox.style.fontSize = '15px';
-  wordsBox.innerHTML = '<b>💬 How it works (in words):</b><br>' + (p.words || 'Follow the steps below.');
+  wordsBox.innerHTML = '<b>💬 How it works (in words):</b><br>' + (p.words || 'Use a map or pointer and update state at each step.');
   arcade.appendChild(wordsBox);
 
   // 2. NEXT STEP HINT
@@ -132,7 +132,7 @@ function renderRound2(pat, p) {
 
   // 3. TAPPABLE CODE LINES (shuffled)
   const codeWrap = document.createElement('div'); codeWrap.style.marginTop = '14px'; arcade.appendChild(codeWrap);
-  const order = p.codeLines || [];
+  const order = (p.codeLines && p.codeLines.length) ? p.codeLines : ['def solve(nums):', '    # step 1', '    return nums'];
   let step = 0, lives = 3;
   const shuffled = [...order].sort(() => Math.random() - 0.5);
   shuffled.forEach(line => {

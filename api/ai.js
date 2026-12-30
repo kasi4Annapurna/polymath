@@ -18,6 +18,10 @@ module.exports = async (req, res) => {
     if (typeof body === 'string') body = JSON.parse(body || '{}');
   } catch { return send(400, { error: 'bad request' }); }
   const { mode, text } = body || {};
+  if (process.env.SUPABASE_URL) {
+    const u = await fetch(process.env.SUPABASE_URL + '/auth/v1/user', { headers: { apikey: process.env.SUPABASE_ANON_KEY, Authorization: req.headers.authorization || '' } }).catch(() => null);
+    if (!u || !u.ok) return send(401, { error: 'please log in again' });
+  }
   if (!Object.hasOwn(PROMPTS, mode) || typeof text !== 'string' || !text.trim()) return send(400, { error: 'bad request' });
   const input = text.slice(0, mode === 'code' ? 12000 : 500);
   const id = mode + '\n' + input.trim();

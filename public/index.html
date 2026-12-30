@@ -34,6 +34,7 @@ a{color:var(--b)}
 </head>
 <body>
 <main id="app"></main>
+<script src="/config.js"></script>
 <script>
 const KEY='polymath1';
 let S={name:'',skill:'',style:'game',done:{}};
@@ -49,7 +50,7 @@ async function askAI(text,mode='code'){
   const k='ai:'+mode+':'+text;
   try{const c=localStorage.getItem(k);if(c)return c}catch(e){}
   if(!aiLeft())throw new Error('your '+AI_PER_DAY+' AI asks for today are used');
-  const res=await fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(60000),body:JSON.stringify({mode,text})});
+  const res=await fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+(AUTH?AUTH.access_token:'')},signal:AbortSignal.timeout(60000),body:JSON.stringify({mode,text})});
   const data=await res.json().catch(()=>({}));
   if(!res.ok||!data.text)throw new Error(data.error||'error '+res.status);
   if(S.aiDay!==today()){S.aiDay=today();S.aiUsed=0}S.aiUsed++;save();
@@ -455,7 +456,74 @@ function warm(){
 function styles(){
   screen(el('h2',{},'What feels fun? You can switch any time.'),card(...[['game','🎮 Game'],['story','📖 Story'],['picture','👀 Picture']].map(([k,t])=>btn(t,()=>{S.style=k;save();if(S.skill==='ai')aiLevel(AI[0]);else level(LEVELS[{beginner:0,middle:1,hard:3}[S.skill]||0])},'alt line'))));
 }
-S.name?home():start();
+// ---- Code Quest: LeetCode coding games ----
+const SB=window.SB||{};
+let AUTH=null;try{AUTH=JSON.parse(localStorage.getItem('pm_auth'))}catch(e){}
+S.code=S.code||{};
+const keyOf=n=>Object.keys(SOLUTIONS).find(k=>k.toLowerCase()===n.toLowerCase());
+const stars=n=>'⭐'.repeat(S.code[n]||0);
+const link=n=>el('a',{href:'https://leetcode.com/problems/'+slug(n)+'/',target:'_blank',rel:'noopener'},'Solve it on LeetCode ↗');
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+home=function(){
+  clearInterval(timer);
+  const all=Object.values(PROBLEMS).flat(),n=all.filter(x=>S.code[x]).length;
+  screen(el('h1',{},'Hi '+S.name+' 👋'),el('div',{class:'mute'},n+' of '+all.length+' problems cleared'),
+    card(el('h2',{},'Pattern worlds'),...Object.entries(PROBLEMS).map(([p,l])=>btn(p+'  '+l.filter(x=>S.code[x]).length+'/'+l.length,()=>world(p),'alt line'))),
+    card(el('h2',{},'Window games'),...LEVELS.map(L=>btn(L.icon+' '+L.name,()=>level(L),'alt line'))),
+    card(btn('🔍 Explain my code',explain,'line'),SB.url?btn('Log out',()=>{localStorage.removeItem('pm_auth');location.reload()},'alt line'):''));
+};
+function world(p){screen(btn('← Home',home,'alt'),el('h2',{},p),card(...PROBLEMS[p].filter(keyOf).map(n=>btn(n+' '+stars(n),()=>build(n),'alt line'))))}
+function cleared(n,s){S.code[n]=Math.max(S.code[n]||0,s);save();party()}
+function build(n){
+  const st=SOLUTIONS[keyOf(n)],pool=shuffle(st.map((_,i)=>i)),box=el('div');let got=0,lives=3;
+  function draw(msg){
+    const done=got===st.length;
+    box.replaceChildren(el('div',{class:'big'},'❤️'.repeat(lives)+'  '+got+'/'+st.length),
+      el('pre',{},st.slice(0,got).map(x=>x[1]).join('\n')||'# tap the first line'),
+      done?el('div',{},el('p',{class:'big'},'🎉 Code built!'),btn('Boss round: type it →',()=>boss(n)),el('p',{},link(n)))
+      :lives<1?btn('Retry',()=>build(n))
+      :el('div',{},el('p',{},msg||('Next step: '+st[got][0])),...pool.filter(i=>i>=0).map(i=>btn(st[i][1],()=>{
+        if(st[i][1]===st[got][1]){pool[pool.indexOf(i)]=-1;got++;if(got===st.length)cleared(n,1);draw()}
+        else{lives--;draw('Wrong line. Next step: '+st[got][0])}},'line code'))));
+  }
+  screen(btn('← Back',home,'alt'),el('h2',{},'🧩 '+n),card(box));draw();
+}
+function boss(n){
+  const st=SOLUTIONS[keyOf(n)],hide=shuffle(st.map((_,i)=>i).slice(1)).slice(0,3),inputs={},msg=el('p');
+  const norm=s=>s.replace(/\s+/g,'').replace(/"/g,"'");
+  const rows=st.map(([w,c],i)=>{
+    if(!hide.includes(i))return el('pre',{},c);
+    inputs[i]=el('input',{placeholder:w,autocapitalize:'off',spellcheck:'false'});
+    return el('div',{},el('div',{class:'mute'},'Indent: '+(c.length-c.trimStart().length)+' spaces. '+w),inputs[i]);
+  });
+  screen(btn('← Back',home,'alt'),el('h2',{},'👾 Boss: '+n),card(...rows,el('div',{class:'row'},
+    btn('Check',()=>{const bad=hide.filter(i=>norm(inputs[i].value)!==norm(st[i][1]));
+      hide.forEach(i=>inputs[i].style.background=bad.includes(i)?'#ffd5dc':'#d5ffe9');
+      if(bad.length)msg.textContent=bad.length+' line(s) do not match. Try again.';else{cleared(n,2);msg.textContent='🏆 Boss beaten!'}}),
+    btn('Show answer',()=>{msg.replaceChildren(el('pre',{},st.map(x=>x[1]).join('\n')))},'alt')),msg,el('p',{},link(n))));
+}
+// ---- Email login (Supabase) ----
+async function sb(path,body){
+  const r=await fetch(SB.url+'/auth/v1/'+path,{method:'POST',headers:{'Content-Type':'application/json',apikey:SB.key},body:JSON.stringify(body)});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(d.msg||d.error_description||d.message||'error '+r.status);
+  return d;
+}
+function keep(d){AUTH={access_token:d.access_token,refresh_token:d.refresh_token};localStorage.setItem('pm_auth',JSON.stringify(AUTH))}
+const enter=()=>S.name?home():start();
+function login(){
+  const em=el('input',{type:'email',placeholder:'Email'}),pw=el('input',{type:'password',placeholder:'Password (6+ characters)'}),msg=el('p');
+  const go=up=>async()=>{msg.textContent='Please wait...';
+    try{const d=await sb(up?'signup':'token?grant_type=password',{email:em.value.trim(),password:pw.value});
+      if(d.access_token){keep(d);enter()}else msg.textContent='Check your email, click the link, then log in.'}
+    catch(e){msg.textContent=e.message}};
+  screen(el('h1',{},'Polymath'),card(em,el('p'),pw,el('div',{class:'row'},btn('Log in',go(false)),btn('Sign up',go(true),'alt')),msg));
+}
+(async()=>{
+  if(!SB.url)return enter();
+  if(AUTH)try{keep(await sb('token?grant_type=refresh_token',{refresh_token:AUTH.refresh_token}));return enter()}catch(e){}
+  login();
+})();
 </script>
 </body>
 </html>

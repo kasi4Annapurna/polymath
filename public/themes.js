@@ -1,8 +1,20 @@
 ﻿window.THEMES = {
-  "Arrays & Hashing": "🗂️", "Two Pointers": "🔍", "Sliding Window": "💡",
-  "Stack": "🧱", "Binary Search": "🔎", "Linked List": "🔗",
-  "Trees": "🌳", "Tries": "🌲", "Heap": "⛰️", "Backtracking": "🧩",
-  "Graphs": "🕸️", "Advanced Graphs": "🕸️", "1D Dynamic Programming": "🚀",
-  "2D Dynamic Programming": "🚀", "Greedy": "⚡", "Intervals": "📏",
-  "Math & Matrix": "🔢", "Bit Tricks": "💠"
+  "Arrays & Hashing": { emoji: "🧃", game: "Juice Stall" },
+  "Two Pointers": { emoji: "🔍", game: "Pointer Peek" },
+  "Sliding Window": { emoji: "💡", game: "Street Lamps" },
+  "Stack": { emoji: "🧱", game: "Stack Tower" },
+  "Binary Search": { emoji: "🔎", game: "Lamp Search" },
+  "Linked List": { emoji: "🔗", game: "Chain Walk" },
+  "Trees": { emoji: "🌳", game: "Tree Climb" },
+  "Tries": { emoji: "🌲", game: "Word Forest" },
+  "Heap": { emoji: "⛰️", game: "Peak Pile" },
+  "Backtracking": { emoji: "🧩", game: "Puzzle Path" },
+  "Graphs": { emoji: "🕸️", game: "Web Crawler" },
+  "Advanced Graphs": { emoji: "🕸️", game: "Web Crawler Pro" },
+  "1D Dynamic Programming": { emoji: "🚀", game: "Rocket Fuel" },
+  "2D Dynamic Programming": { emoji: "🚀", game: "Rocket Grid" },
+  "Greedy": { emoji: "🍬", game: "Candy Streak" },
+  "Intervals": { emoji: "📏", game: "Street Lamps" },
+  "Math & Matrix": { emoji: "🔢", game: "Number Maze" },
+  "Bit Tricks": { emoji: "⚡", game: "Bit Sparks" }
 };

@@ -3,17 +3,36 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Polymath — Pattern Games</title>
+<title>Polymath &mdash; Pattern Games</title>
 <link rel="stylesheet" href="/styles.css"/>
 </head>
 <body>
 <header>
-  <div class="brand">🎮 Polymath Games</div>
+  <div class="brand">&#127918; Polymath Games</div>
+  <button id="quest-btn" class="btn">&#129504; AI Quest</button>
   <div id="overall">0 / 134 cleared</div>
 </header>
 <main id="app"></main>
+<iframe id="quest" title="AI Quest" hidden style="display:none;width:100%;height:calc(100vh - 90px);border:0"></iframe>
 <script src="/themes.js"></script>
 <script src="/game.js"></script>
-<a href="/ai-quest.html" style="position:fixed;right:16px;bottom:16px;z-index:9999;padding:12px 18px;border-radius:999px;background:#7c3aed;color:#fff;font-weight:700;text-decoration:none">&#127918; AI Quest</a>
+<script>
+(function () {
+  var btn = document.getElementById('quest-btn');
+  var frame = document.getElementById('quest');
+  var main = document.getElementById('app');
+  function show() {
+    var on = location.hash === '#ai-quest';
+    if (on && !frame.getAttribute('src')) frame.src = '/ai-quest.html';
+    main.style.display = on ? 'none' : '';
+    frame.style.display = on ? 'block' : 'none';
+    frame.hidden = !on;
+    btn.textContent = on ? '\u2190 Games' : '\uD83E\uDDE0 AI Quest';
+  }
+  btn.onclick = function () { location.hash = location.hash === '#ai-quest' ? '' : 'ai-quest'; };
+  window.addEventListener('hashchange', show);
+  show();
+})();
+</script>
 </body>
 </html>
